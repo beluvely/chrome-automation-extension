@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome Automation Extension</title>
+    <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Main List View -->
+        <div id="main-view">
+            <h1>Automation Manager</h1>
+            
+            <button id="test-content-script" style="background-color: #17a2b8; color: white; padding: 8px 16px; border: none; border-radius: 4px; margin-bottom: 10px; cursor: pointer;">Test Page Body Extraction</button>
+            
+            <div id="automation-list">
+                <h2>Your Automations</h2>
+                <ul id="automation-items"></ul>
+                <button id="create-new-automation" class="create-new-btn">+ Create New Automation</button>
+            </div>
+        </div>
+
+        <!-- Create/Edit View -->
+        <div id="create-edit-view" style="display:none;">
+            <div class="create-edit-header">
+                <button id="back-to-main-button">← Back</button>
+                <h1 id="create-edit-title">Create Automation</h1>
+            </div>
+            
+            <div id="automation-form">
+                <div class="form-group">
+                    <input type="text" id="automation-name" placeholder="Automation Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="url" id="webhook-url" placeholder="n8n Webhook URL" required>
+                </div>
+                <div class="form-group">
+                    <label for="request-method">Request Method:</label>
+                    <select id="request-method">
+                        <option value="POST">POST</option>
+                        <option value="GET">GET</option>
+                        <option value="PUT">PUT</option>
+                        <option value="PATCH">PATCH</option>
+                        <option value="DELETE">DELETE</option>
+                    </select>
+                </div>
+                
+                <div id="input-list"></div>
+                <button id="add-input">Add Input</button>
+                <button id="save-automation">Save Automation</button>
+                <button id="delete-automation" style="display:none;">Delete Automation</button>
+            </div>
+        </div>
+
+        <!-- Execute View -->
+        <div id="execute-view" style="display:none;">
+            <div class="execute-header">
+                <div>
+                    <button id="back-button">← Back</button>
+                    <h1 id="execute-automation-name"></h1>
+                </div>
+                <button id="edit-automation-button">✎ Edit</button>
+            </div>
+            
+            <div id="execute-content">
+                <!-- Input State (default) -->
+                <div id="input-state">
+                    <div class="automation-details">
+                        <div id="automation-details" class="automation-meta"></div>
+                    </div>
+                    
+                    <div id="execute-inputs">
+                        <div id="input-fields"></div>
+                    </div>
+                    
+                    <button id="send-data" class="execute-button">Execute Automation</button>
+                </div>
+                
+                <!-- Loading State -->
+                <div id="loading-state" style="display:none;">
+                    <div class="loading-container">
+                        <div class="loading-spinner"></div>
+                        <h3>Executing Automation...</h3>
+                        <p>Sending data to your n8n webhook</p>
+                    </div>
+                </div>
+                
+                <!-- Success State -->
+                <div id="success-state" style="display:none;">
+                    <div class="result-container success">
+                        <div class="result-icon">✅</div>
+                        <h3>Automation Executed Successfully!</h3>
+                        <p id="success-message">Your automation has been executed and data sent to the webhook.</p>
+                        <div class="result-actions">
+                            <button id="run-again-button" class="execute-button">▶ Run Again</button>
+                            <button id="view-all-button" class="secondary-button">📋 View All Automations</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Error State -->
+                <div id="error-state" style="display:none;">
+                    <div class="result-container error">
+                        <div class="result-icon">❌</div>
+                        <h3>Execution Failed</h3>
+                        <p id="error-message">There was an error executing your automation.</p>
+                        <div class="error-details">
+                            <pre id="error-details"></pre>
+                        </div>
+                        <div class="result-actions">
+                            <button id="try-again-button" class="execute-button">🔄 Try Again</button>
+                            <button id="view-all-button-error" class="secondary-button">📋 View All Automations</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="execution-status"></div>
+            </div>
+        </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

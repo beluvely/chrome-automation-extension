@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extension Test Page</title>
+</head>
+<body>
+    <h1>Chrome Extension Test Page</h1>
+    <p>This is a test page to verify that the Chrome extension can extract page body content.</p>
+    
+    <div>
+        <h2>Sample Content</h2>
+        <p>This paragraph contains some text that should be extracted by the extension.</p>
+        <ul>
+            <li>Item 1</li>
+            <li>Item 2</li>
+            <li>Item 3</li>
+        </ul>
+    </div>
+    
+    <div>
+        <h3>More Content</h3>
+        <p>Additional content to make the page body extraction more meaningful. The extension should capture all of this text content.</p>
+    </div>
+    
+    <script>
+        console.log('Test page loaded');
+        
+        // Add a test function that can be called from the console
+        window.testPageContent = function() {
+            console.log('Page body innerText length:', document.body.innerText.length);
+            console.log('Page body content:', document.body.innerText);
+            return document.body.innerText;
+        };
+    </script>
+</body>
+</html>
